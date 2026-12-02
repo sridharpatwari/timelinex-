@@ -374,4 +374,68 @@ timelinex/
 │
 ├── gen_ai_module/
 │   ├── audio_generation/
-│   │
+│   │   └── gtts_audio.py
+│   ├── image_generation/
+│   │   └── image_generator.py
+│   ├── text_generation/
+│   │   ├── gemini_generator.py
+│   │   └── stream_llm.py
+│   ├── video_generation/
+│   │   └── video_pipeline.py
+│   ├── dataset.json
+│   ├── dataset_loader.py
+│   ├── generator.py
+│   └── requirements.txt
+│
+├── dataset.json
+├── package.json
+├── package-lock.json
+└── .gitignore
+```
+
+*Generated files, local databases, virtual environments, installed dependencies, and other local artifacts may not be included in the repository.*
+
+---
+
+## Future Enhancements
+
+Potential areas for further development include:
+
+- More interactive historical timelines.
+- Improved AI-generated historical visualizations.
+- More languages for text-to-speech.
+- Personalized learning recommendations.
+- Interactive quizzes and assessments.
+- Improved multimedia content generation.
+- Enhanced user progress tracking.
+- Cloud-based deployment and scalable storage.
+
+---
+
+## Contribution
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Submit a pull request.
+
+---
+
+## License
+
+A license has not yet been specified. Please check the repository for licensing information before reusing or distributing the project.
+
+---
+
+## Author
+
+**Sridhar Patwari**
+
+GitHub: [@sridharpatwari](https://github.com/sridharpatwari)
+
+---
+
+**TimelineX – Making History Interactive, Intelligent, and Engaging.**
