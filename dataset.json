@@ -1,0 +1,507 @@
+{
+  "themes": {
+    "1. Politics & Wars": {
+      "subthemes": [
+        {
+          "name": "1.1 Ancient Kingdoms & Empires",
+          "events": [
+            "Formation of the Mauryan Empire",
+            "Ashoka's Kalinga War and conversion",
+            "Rise of the Gupta Empire",
+            "Chalukya and Pallava power struggles",
+            "Foreign invasions (Indo-Greeks / Sakas / Huns)"
+          ]
+        },
+        {
+          "name": "1.2 Medieval Conflicts",
+          "events": [
+            "Establishment of Delhi Sultanate",
+            "Battle of Tarain (Prithviraj Chauhan vs Muhammad Ghori)",
+            "Rise of Mughal Empire under Babur",
+            "Maratha expansion and Shivaji's campaigns",
+            "Deccan Sultanates and Vijayanagara conflicts"
+          ]
+        },
+        {
+          "name": "1.3 Colonial Period & Resistance",
+          "events": [
+            "Arrival and establishment of European trading companies",
+            "Battle of Plassey and British dominance",
+            "The 1857 Revolt (First War of Independence)",
+            "Formation of regional anti-colonial rebellions",
+            "Non-cooperation and civil resistance movements"
+          ]
+        },
+        {
+          "name": "1.4 Independence Movement",
+          "events": [
+            "Formation of the Indian National Congress",
+            "Non-Cooperation Movement",
+            "Civil Disobedience Movement (Salt March era)",
+            "Quit India Movement",
+            "Partition and Independence of India"
+          ]
+        },
+        {
+          "name": "1.5 Post-Independence Movements",
+          "events": [
+            "Integration and reorganization of princely states (1947–56)",
+            "Land reform movements and Zamindari abolition",
+            "Linguistic reorganization and statehood movements",
+            "Emergency resistance and restoration of democracy (1975–77 aftermath)",
+            "Regional autonomy and identity-based movements (late 20th century)"
+          ]
+        },
+        {
+          "name": "1.6 Modern Political Movements",
+          "events": [
+            "Post-independence nation-building and constitution adoption",
+            "Liberalization and economic policy reforms",
+            "Rise of regional political parties",
+            "Major protest movements (e.g., anti-corruption, farmers' protests)",
+            "Social-media era political mobilization"
+          ]
+        }
+      ]
+    },
+
+    "2. Culture & Arts": {
+      "subthemes": [
+        {
+          "name": "2.1 Architecture & Monuments",
+          "events": [
+            "Construction of major ancient temples and stupas",
+            "Development of Indo-Islamic architecture (e.g., Qutb complex)",
+            "Mughal architectural masterpieces (e.g., Taj Mahal)",
+            "Colonial-era civic architecture and public buildings",
+            "Modern heritage conservation and restoration projects"
+          ]
+        },
+        {
+          "name": "2.2 Music & Dance",
+          "events": [
+            "Classical music traditions consolidated (Hindustani & Carnatic)",
+            "Court patronage of classical dance forms",
+            "Revival movements for regional folk music",
+            "Emergence of film music and playback singing",
+            "Contemporary fusion and world-music collaborations"
+          ]
+        },
+        {
+          "name": "2.3 Literature & Poetry",
+          "events": [
+            "Classical Sanskrit epics and poetry traditions",
+            "Bhakti and Sufi literary movements",
+            "Development of regional language literatures",
+            "Colonial-era print culture and modern prose emergence",
+            "Post-independence literary movements and modernism"
+          ]
+        },
+        {
+          "name": "2.4 Painting & Sculpture",
+          "events": [
+            "Ancient rock-cut sculptures and temple carvings",
+            "Medieval miniature painting traditions (Mughal/Rajput)",
+            "Colonial-period academic painting and photography influence",
+            "Modernist and nationalist art movements",
+            "Contemporary Indian art exhibitions and global shows"
+          ]
+        },
+        {
+          "name": "2.5 Festivals & Traditions",
+          "events": [
+            "Traditional harvest and seasonal festivals",
+            "Religious festival celebrations across regions",
+            "Regional folk festival and ritual continuity",
+            "Colonial-era impact on public festival practices",
+            "Modern public festivals, cultural revival and tourism"
+          ]
+        }
+      ]
+    },
+
+    "3. Science & Technology": {
+      "subthemes": [
+        {
+          "name": "3.1 Ancient Science & Knowledge",
+          "events": [
+            "Development of classical astronomy and calendrical systems",
+            "Advances in ancient mathematics and numerals",
+            "Ayurvedic medical traditions and texts",
+            "Early metallurgy and urban engineering (e.g., Indus cities)",
+            "Transmission of scientific texts across regions"
+          ]
+        },
+        {
+          "name": "3.2 Medieval Science & Innovations",
+          "events": [
+            "Improvements in irrigation and agrarian technology",
+            "Medieval astronomical observations and instruments",
+            "Progress in metallurgy and craft technologies",
+            "Development of medical and surgical practices",
+            "Technological exchange via trade routes"
+          ]
+        },
+        {
+          "name": "3.3 Modern Scientific Achievements",
+          "events": [
+            "Establishment of modern universities and research institutes",
+            "Pioneering contributions by native scientists in multiple fields",
+            "Green Revolution and agricultural transformation",
+            "Breakthroughs in pharmaceuticals and biotech",
+            "Major national research projects and labs"
+          ]
+        },
+        {
+          "name": "3.4 Space & Technology",
+          "events": [
+            "Founding of national space organizations and early launches",
+            "Satellite launches for communication and earth observation",
+            "Interplanetary/major space missions and milestones",
+            "Growth of the IT and software services industry",
+            "Private-public partnerships in space and tech sectors"
+          ]
+        },
+        {
+          "name": "3.5 Engineering & Industrial Advances",
+          "events": [
+            "Early industrialization and railway construction",
+            "Post-independence public-sector industrial projects",
+            "Electrification and infrastructure expansion",
+            "Information technology parks and software exports boom",
+            "Manufacturing and modern industrial policy shifts"
+          ]
+        }
+      ]
+    },
+
+    "4. Economy & Trade": {
+      "subthemes": [
+        {
+          "name": "4.1 Ancient Trade & Economy",
+          "events": [
+            "Indus Valley trade networks and craft production",
+            "Overland and maritime trade with West and Southeast Asia",
+            "Agrarian economies and taxation systems",
+            "Coinage origins and early monetary exchange",
+            "Market towns and caravan trade development"
+          ]
+        },
+        {
+          "name": "4.2 Medieval Trade & Markets",
+          "events": [
+            "Silk Route and spice trade connections",
+            "Growth of medieval urban markets and guilds",
+            "Maritime trade dominance of coastal polities",
+            "Introduction and spread of new crops/commodities",
+            "Monetary and credit institutions in medieval cities"
+          ]
+        },
+        {
+          "name": "4.3 Colonial Economy & Exploitation",
+          "events": [
+            "Shift to plantation and cash-crop economies under colonial rule",
+            "Imposition of colonial taxation and revenue systems",
+            "De-industrialization of traditional crafts",
+            "Development of extractive trade routes for empire",
+            "Famine, economic distress, and protest linked to policies"
+          ]
+        },
+        {
+          "name": "4.4 Post-Independence Economic Development",
+          "events": [
+            "Planned economy era and Five-Year Plans",
+            "Industrial policy and public-sector expansion",
+            "Green Revolution and food security initiatives",
+            "1991 economic liberalization and reforms",
+            "Growth of services sector and global integration"
+          ]
+        },
+        {
+          "name": "4.5 Currency & Banking",
+          "events": [
+            "Evolution of local coinage and monetary systems",
+            "Establishment of modern banking institutions",
+            "Nationalization of major banks (post-independence era)",
+            "Financial sector reforms and modernization",
+            "Digital payments and fintech transformations"
+          ]
+        }
+      ]
+    },
+
+    "5. Social Movements": {
+      "subthemes": [
+        {
+          "name": "5.1 Social Reform Movements",
+          "events": [
+            "19th-century social-reform campaigns (against Sati, child marriage)",
+            "Renaissance of regional social reformers and movements",
+            "Temple-entry and caste-reform agitations",
+            "Education and women's rights reform drives",
+            "Reformist press and social-awareness campaigns"
+          ]
+        },
+        {
+          "name": "5.2 Independence & Freedom Movements",
+          "events": [
+            "Early reformist and nationalist societies' formation",
+            "Mass movements led by national leadership",
+            "Regional freedom struggles and volunteer campaigns",
+            "Role of youth and student movements in independence",
+            "Post-war negotiations and attainment of independence"
+          ]
+        },
+        {
+          "name": "5.3 Dalit & Marginalized Movements",
+          "events": [
+            "Anti-caste reform movements and leaders' mobilization",
+            "Peasant and labour mobilizations representing marginalized groups",
+            "Legal reforms and affirmative-policy campaigns",
+            "Dalit literature, cultural movements and assertion",
+            "Contemporary rights movements and political mobilization"
+          ]
+        },
+        {
+          "name": "5.4 Women's Rights Movements",
+          "events": [
+            "Early reformers advocating for women's education and social uplift",
+            "Formation of women's organizations in colonial and post-colonial India",
+            "Campaigns for equal rights, property, and employment",
+            "Movements addressing gender-based violence and discrimination",
+            "Modern feminist movements and digital-era activism"
+          ]
+        },
+        {
+          "name": "5.5 Environmental & Regional Movements",
+          "events": [
+            "Chipko Movement for forest protection",
+            "Narmada Bachao Andolan",
+            "Save Silent Valley movement",
+            "Regional autonomy and self-determination protests",
+            "Modern climate and conservation activism"
+          ]
+        }
+      ]
+    },
+
+    "6. Religion & Philosophy": {
+      "subthemes": [
+        {
+          "name": "6.1 Ancient Religious & Spiritual Traditions",
+          "events": [
+            "Vedic rituals and early Upanishadic philosophy",
+            "Rise of Buddhism and Jainism",
+            "Spread of early Hindu philosophies and schools",
+            "Formation of religious texts and doctrines",
+            "Pilgrimage and sacred geography in early traditions"
+          ]
+        },
+        {
+          "name": "6.2 Spread of Religions",
+          "events": [
+            "Spread of Buddhism across Asia",
+            "Bhakti and Sufi religious movements",
+            "Christian missionary activities in India",
+            "Islamic cultural influence and syncretism",
+            "Global presence of Indian spiritual traditions"
+          ]
+        },
+        {
+          "name": "6.3 Philosophical Movements",
+          "events": [
+            "Bhakti and Sufi devotional philosophical currents",
+            "Neo-Vedanta and the modern Vedantic revival",
+            "Influence of Ramakrishna–Vivekananda on modern thought",
+            "Marxist and socialist intellectual movements in India",
+            "Post-independence secular and liberal philosophical debates"
+          ]
+        },
+        {
+          "name": "6.4 Gurus & Spiritual Leaders",
+          "events": [
+            "Teachings of Adi Shankaracharya",
+            "Saints of Bhakti and Sufi traditions",
+            "Ramakrishna Paramahamsa and Swami Vivekananda",
+            "Sri Aurobindo and modern spiritual movements",
+            "Contemporary gurus and international spiritual outreach"
+          ]
+        },
+        {
+          "name": "6.5 Temples, Monasteries & Religious Architecture",
+          "events": [
+            "Construction of early rock-cut temples and stupas",
+            "Development of South Indian temple architecture",
+            "Medieval mosques and Sufi dargahs",
+            "Colonial and modern religious buildings",
+            "Conservation of major religious heritage sites"
+          ]
+        },
+
+        {
+          "name": "6.6 Mythological Events & Epics",
+          "events": [
+            "Mahabharata",
+            "Ramayana",
+            "Bhagavad Gita"
+          ]
+        }
+      ]
+    },
+
+    "7. Natural Events & Disasters": {
+      "subthemes": [
+        {
+          "name": "7.1 Earthquakes",
+          "events": [
+            "1935 Quetta earthquake",
+            "1950 Assam-Tibet earthquake",
+            "1993 Latur earthquake",
+            "2001 Bhuj earthquake",
+            "2015 Nepal earthquake impact in India"
+          ]
+        },
+        {
+          "name": "7.2 Floods & Droughts",
+          "events": [
+            "1943 Bengal famine and drought",
+            "1975–1976 Bihar floods",
+            "2008 Kosi River floods",
+            "2013 Uttarakhand floods",
+            "Chennai floods of 2015"
+          ]
+        },
+        {
+          "name": "7.3 Famines",
+          "events": [
+            "Bengal famine of 1770",
+            "Madras famine of 1876–78",
+            "Bombay famine of 1899–1900",
+            "1943 Bengal famine",
+            "Food crisis of the 1960s before Green Revolution"
+          ]
+        },
+        {
+          "name": "7.4 Epidemics & Pandemics",
+          "events": [
+            "Plague outbreak in Bombay (1896)",
+            "Spanish Flu pandemic (1918–1919)",
+            "Cholera epidemics in 19th-century India",
+            "Polio eradication campaign milestones",
+            "COVID-19 pandemic and lockdown"
+          ]
+        }
+      ]
+    },
+
+    "8. Modern & Contemporary India": {
+      "subthemes": [
+        {
+          "name": "8.1 Political Milestones",
+          "events": [
+            "Adoption of the Indian Constitution (1950)",
+            "First general elections (1951–52)",
+            "Emergency period (1975–77)",
+            "Formation of new states and union territories",
+            "India's nuclear tests (1974, 1998)"
+          ]
+        },
+        {
+          "name": "8.2 Science & Technology",
+          "events": [
+            "First Indian satellite Aryabhata (1975)",
+            "Establishment and growth of national research institutes (CSIR/DRDO/ISRO)",
+            "Chandrayaan and Mangalyaan space missions",
+            "IT industry boom and software exports",
+            "Advances in biotech and pharmaceuticals"
+          ]
+        },
+        {
+          "name": "8.3 Cultural & Sports Achievements",
+          "events": [
+            "Growth of Indian cinema and global recognition",
+            "Major classical and folk arts revival movements",
+            "Cricket World Cup wins and major sporting milestones",
+            "International success of Indian athletes (Olympics & world championships)",
+            "Large-scale cultural festivals and global cultural exchanges"
+          ]
+        },
+        {
+          "name": "8.4 Economic Milestones",
+          "events": [
+            "Five-Year Plans and planned development era",
+            "Green Revolution and food security transformation",
+            "1991 economic liberalization and market reforms",
+            "Introduction of Goods and Services Tax (GST) and fiscal reforms",
+            "Rise of services sector and startup ecosystem"
+          ]
+        },
+        {
+          "name": "8.5 Social Change & Movements",
+          "events": [
+            "Green Revolution and rural transformation",
+            "Emergency protests and civil rights revival",
+            "Anti-corruption movement (2011)",
+            "Farmers’ protests (2020–2021)",
+            "Digital-era social awareness campaigns and online activism"
+          ]
+        }
+      ]
+    },
+
+    "9. Sports & Games": {
+      "subthemes": [
+        {
+          "name": "9.1 Ancient & Traditional Sports",
+          "events": [
+            "Ancient wrestling (Kushti) and akhara traditions",
+            "Early forms of kabaddi and rural ball games",
+            "Mallakhamb and traditional gymnastic practices",
+            "Royal patronage of chariot and equestrian sports",
+            "Preservation of traditional sports in regional festivals"
+          ]
+        },
+        {
+          "name": "9.2 Classical & Modern Sports Achievements",
+          "events": [
+            "India’s first Olympic medal (1900)",
+            "Hockey gold medals era (1928–1956)",
+            "Cricket World Cup wins (1983, 2011)",
+            "Rise of badminton and tennis champions",
+            "Tokyo 2020 Olympic achievements"
+          ]
+        },
+        {
+          "name": "9.3 Cricket & Popular Sports",
+          "events": [
+            "Evolution of Test and limited-overs cricket in India",
+            "Formation and impact of the Indian Premier League (IPL)",
+            "National passion for cricket and major rivalries",
+            "Growth of domestic football and kabaddi leagues",
+            "Celebrity athletes and commercialization of popular sports"
+          ]
+        },
+        {
+          "name": "9.4 Sports Institutions & Development",
+          "events": [
+            "Formation of Sports Authority of India and institutional support",
+            "Launch of Khelo India and grassroots talent programs",
+            "Development of sports academies and high-performance centers",
+            "Government and private partnerships for infrastructure",
+            "International collaborations and scholarship programs for athletes"
+          ]
+        },
+        {
+          "name": "9.5 Inspirational Athletes & Legends",
+          "events": [
+            "Achievements of Major Dhyan Chand",
+            "PT Usha’s athletic contributions",
+            "Sachin Tendulkar’s cricket milestones",
+            "Mary Kom and PV Sindhu’s world titles",
+            "Neeraj Chopra’s Olympic gold (2021)"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+flask
+flask-cors
+flask-bcrypt
+flask-sqlalchemy
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+requests
+oauthlib

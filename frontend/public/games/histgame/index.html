@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title> Indian History Challenge — All-in-One</title>
+
+<!--
+  Single-file game (no DB). 
+  Put king images in: assets/kings/<filename>.jpg
+  Filenames required:
+    chandragupta.jpg
+    ashoka.jpg
+    harsha.jpg
+    maharanapratap.jpg
+    ranjitsingh.jpg
+    rajaraja.jpg
+    rajendra.jpg
+    krishnadevaraya.jpg
+-->
+
+<style>
+/* ---------- GLOBAL DESIGN (kept as requested) ---------- */
+:root{
+  --bg1:#F2E8DC;
+  --bg2:#b27e5e;
+  --card:#5a3b2c;
+  --gold:#EBD9C7;
+  --accent: #D7B7A0;
+  --muted:#3A2C25;
+  --blue-highlight: #35528d;
+}
+
+*{box-sizing:border-box}
+body {
+    background: linear-gradient(to bottom right, var(--bg1), var(--bg2));
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    color: var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.container { max-width:1100px; margin: 18px auto; padding: 0 12px; }
+
+h1, h2 {
+    text-align: center;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 8px 0;
+}
+
+.top-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.logo { font-weight:700; color:var(--gold); padding-left:8px; }
+
+button {
+    background: #5B3B2B;
+    border: 2px solid var(--gold);
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: var(--gold);
+    font-size: 15px;
+    cursor: pointer;
+    margin: 6px;
+    transition: 0.22s;
+}
+button:hover { background: #EADCCF; box-shadow: 0 0 12px var(--gold); transform: translateY(-2px); }
+
+.screen { display:none; padding: 6px 0; }
+#homeScreen { display:block; }
+
+.card {
+    background: linear-gradient(135deg, #5A3B2C 0%, #4A2F24 100%);
+    border: 2px solid #EBD9C7;
+    padding: 22px;
+    border-radius: 14px;
+    margin: 20px auto;
+    width:85%;
+    box-shadow:  0 4px 10px rgba(0,0,0,0.25),
+        inset 0 0 10px rgba(0,0,0,0.15);
+}
+.card > h2 {
+    color: #F2E8DC !important;    /* light-cream highlight */
+    font-size: 24px !important;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+info {
+  color: #EBD9C7 !important; /* light-gold text */
+}
+
+.option {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(235,217,199,0.35);
+}
+
+.option:hover {
+  background: rgba(235,217,199,0.15);
+}
+
+.feedback {
+  color: #F8E4C8 !important;
+}
+
+.panel .badge {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(235,217,199,0.35);
+  color: #EBD9C7 !important;
+}
+
+button {
+  background: #5a3b2c;
+  color: #F2E8DC;
+  border: 2px solid #EBD9C7;
+}
+
+button:hover {
+  background: #EBD9C7;
+  color: #3A2C25;
+}
+
+.card.center { width: 85%; margin-left:auto; margin-right:auto; text-align:center; position: relative; z-index: 1; }
+.game-grid, .game-card, .mode-img { pointer-events: auto !important; }
+
+.option {
+   background: #EBD9C7;  
+   color: #5A3B2C; 
+    border: 2px solid #D7B7A0;     
+    padding: 12px;
+    margin: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select:none;
+    transition: 0.16s;
+    
+}
+.option:hover { background: #F2E8DC;          /* slightly lighter cream */
+    border-color: #8D634E;        /* warm brown */
+    transform: translateX(4px);}
+
+.row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center; }
+
+.king-img {
+    width:220px; height:220px; object-fit:cover; display:block; margin:12px auto; border-radius:10px;
+    border:3px solid rgba(213, 185, 130, 0.7);
+    background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35));
+}
+
+/* Chronology drag/drop */
+#chronoList { display:flex; flex-direction:column; gap:8px; padding:8px; }
+.draggable {
+  padding:10px; border-radius:8px; border:1px dashed var(--gold); background: rgba(160, 143, 143, 0.06); cursor:grab;
+}
+
+/* small helper UI */
+.info { color: var(--accent); font-size:14px; text-align:center; margin-top:8px; }
+.hidden { display:none; }
+
+/* Feedback */
+.feedback { font-weight:700; text-align:center; margin-top:8px; color:var(--gold); }
+
+/* Timer / score panel */
+.panel { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; }
+.badge { background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); color:var(--accent); }
+
+/* small responsive */
+@media (max-width:640px){
+  .king-img { width:160px; height:160px; }
+  .card { width:94%; padding:14px; }
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  color: #aa9083; /* main dark brown */
+}
+
+.logo-highlight {
+  color: var(--blue-highlight);
+  font-weight: 800;
+}
+h1 {
+    text-align: center;
+    font-weight: 700;
+    color: #8d634e; /* title color here */
+    margin: 8px 0;
+    font-size: 38px;
+}
+/* NEW: Game mode cards layout */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.game-card {
+    width: 100%;
+    height: 220px;              /* FIX card height */
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid var(--gold);
+    background: #7c4b32;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: 0.25s ease;
+}
+
+.mode-img {
+    width: 100%;
+    height: 120px;              /* FIX image height */
+    object-fit: cover;          /* Prevent stretching */
+    border-bottom: 2px solid var(--gold);
+}
+
+.game-title {
+    font-size: 16px;
+    margin-top: 6px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.game-desc {
+    font-size: 12px;
+    color: var(--accent);
+    padding: 4px 8px;
+}
+#scoreCard {
+  color: #F2E8DC !important;  /* light cream text */
+}
+
+#scoreDetails {
+  color: #F2E8DC !important;
+  font-size: 18px;
+  font-weight: 500;
+}
+/* Make game text readable inside dark brown cards */
+#eraGame, 
+#kingGame, 
+#chronoGame, 
+#quoteGame {
+  color: #EBD9C7 !important;   /* soft cream gold */
+}
+
+.card h2 {
+  color: #F2E8DC !important;   /* title color visible */
+}
+
+#eraPrompt,
+#kingQuestion,
+#quoteText,
+#chronoList,
+.feedback {
+  color: #F2E8DC !important;
+}
+
+/* Option buttons — better contrast */
+.option {
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+  color: #F2E8DC !important;
+}
+
+.option:hover {
+  background: rgba(255,255,255,0.15) !important;
+}
+/* FIX: ensure gameplay screens appear ABOVE home grid */
+.screen {
+  position: relative;
+  z-index: 10;
+}
+
+.game-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* FIX: Chronology must accept drag events */
+#chronoList, .draggable {
+  pointer-events: auto !important;
+  z-index: 20;
+}
+#chronoList {
+  user-select: auto !important;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-row">
+    <div class="logo">TimelineX <span style="color:var(--muted)"></span></div>
+    <div>
+      <button onclick="backHome()">Home</button>
+      <button id="viewScoreBtn" onclick="showScore()" style="display:none">View Score</button>
+    </div>
+  </div>
+
+  <h1> History Challenge</h1>
+  <h2 style="font-size:18px"></h2>
+
+  <!-- HOME SCREEN WRAPPER - FIXED: this must exist for openScreen/backHome -->
+  <div id="homeScreen" class="screen">
+    <div class="card center">
+      <p class="info">Choose a game mode to test your knowledge</p>
+
+      <!-- NEW: Modern Game Mode Grid -->
+      <div class="game-grid">
+
+        <!-- ERA -->
+        <div class="game-card" onclick="openScreen('eraGame')">
+          <img src="assets/kings/mode/era.jpg" class="mode-img" alt="Era">
+          <div class="game-title">Guess the Era</div>
+          <div class="game-desc">Match events with their correct timelines</div>
+        </div>
+
+        <!-- KING -->
+        <div class="game-card" onclick="openScreen('kingGame')">
+          <img src="assets/kings/mode/king.jpg" class="mode-img" alt="King Quiz">
+          <div class="game-title">Identify King / Queen</div>
+          <div class="game-desc">Recognize famous rulers from portraits</div>
+        </div>
+
+        <!-- CHRONO -->
+        <div class="game-card" onclick="openScreen('chronoGame')">
+          <img src="assets/kings/mode/chrono.jpg" class="mode-img" alt="Chronology">
+          <div class="game-title">Arrange Chronology</div>
+          <div class="game-desc">Put events in the correct order</div>
+        </div>
+
+        <!-- QUOTES -->
+        <div class="game-card" onclick="openScreen('quoteGame')">
+          <img src="assets/kings/mode/quotes.jpg" class="mode-img" alt="Quotes">
+          <div class="game-title">Who Said It?</div>
+          <div class="game-desc">Identify famous historical quotes</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  <!-- END homeScreen -->
+
+  <!-- ERA GAME -->
+  <div id="eraGame" class="screen">
+    <div class="card">
+      <h2>Guess the Era</h2>
+      <p id="eraPrompt" style="text-align:center; font-weight:600;"></p>
+      <div id="eraOptions" class="row" style="margin-top:8px"></div>
+
+      <div class="panel">
+        <div class="badge">Mode: Era</div>
+        <div id="eraFeedback" class="feedback"></div>
+        <div><button onclick="nextEra()">Next</button><button onclick="backHome()">Back</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KING QUIZ -->
+  <div id="kingGame" class="screen">
+    <div class="card">
+      <h2>Identify the King / Queen</h2>
+      <img id="kingImg" class="king-img" src="" alt="king image (put in assets/kings/)">
+      <p id="kingQuestion" style="text-align:center; font-weight:600;">Who is this?</p>
+      <div id="kingOptions" class="row"></div>
+
+      <div class="panel">
+        <div class="badge">Mode: King Quiz</div>
+        <div id="kingFeedback" class="feedback"></div>
+        <div><button onclick="nextKing()">Next</button><button onclick="backHome()">Back</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHRONOLOGY -->
+  <div id="chronoGame" class="screen">
+    <div class="card">
+      <h2>Arrange Events (Drag & Drop)</h2>
+      <p class="info">Drag items into the correct chronological order (oldest → newest). When ready click Check Order.</p>
+      <div id="chronoList" style="min-height:180px; border-radius:8px; padding:10px;"></div>
+
+      <div class="panel">
+        <div class="badge">Mode: Chronology</div>
+        <div id="chronoTimer" class="badge">Time: 00:00</div>
+        <div>
+          <button onclick="shuffleChrono()">Shuffle</button>
+          <button onclick="checkChrono()">Check Order</button>
+          <button onclick="backHome()">Back</button>
+        </div>
+      </div>
+      <div id="chronoFeedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- QUOTES -->
+  <div id="quoteGame" class="screen">
+    <div class="card">
+      <h2>Who Said It?</h2>
+      <p id="quoteText" style="font-style:italic; text-align:center; font-size:16px"></p>
+      <div id="quoteOptions" class="row"></div>
+
+      <div class="panel">
+        <div class="badge">Mode: Quotes</div>
+        <div id="quoteFeedback" class="feedback"></div>
+        <div><button onclick="nextQuote()">Next</button><button onclick="backHome()">Back</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Modal-ish -->
+  <div id="scoreCard" class="card" style="display:none; margin-top:16px;">
+    <h2>Session Score</h2>
+    <p id="scoreDetails" style="text-align:center"></p>
+    <div style="text-align:center; margin-top:8px;">
+      <button onclick="resetScores()">Reset Scores</button>
+      <button onclick="hideScore()">Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- GAME DATA (no DB) ---------- */
+
+/* ERA questions (10) */
+const eraEvents = [
+  { event: "Indus Valley Civilization peak", choices:["2600 BCE","1500 BCE","700 BCE","250 CE"], answer:"2600 BCE" },
+  { event: "Mauryan Empire founded (Chandragupta Maurya)", choices:["322 BCE","200 BCE","500 BCE","1200 CE"], answer:"322 BCE" },
+  { event: "Ashoka's conversion & spread of dhamma", choices:["272 BCE","185 BCE","320 CE","1500 CE"], answer:"272 BCE" },
+  { event: "Gupta Golden Age begins", choices:["320 CE","850 CE","1200 CE","1500 CE"], answer:"320 CE" },
+  { event: "Delhi Sultanate established", choices:["1206 CE","1000 CE","1500 CE","1757 CE"], answer:"1206 CE" },
+  { event: "Vijayanagara Empire foundation", choices:["1336 CE","1100 CE","1600 CE","1857 CE"], answer:"1336 CE" },
+  { event: "Mughal Empire foundation (Babur)", choices:["1526 CE","1400 CE","1707 CE","1605 CE"], answer:"1526 CE" },
+  { event: "Indian Rebellion (First War of Independence)", choices:["1857 CE","1773 CE","1942 CE","1905 CE"], answer:"1857 CE" },
+  { event: "Jallianwala Bagh massacre", choices:["1919 CE","1930 CE","1947 CE","1885 CE"], answer:"1919 CE" },
+  { event: "India gains independence (Partition)", choices:["1947 CE","1950 CE","1935 CE","1940 CE"], answer:"1947 CE" }
+];
+
+/* KINGS (8) - filenames in assets/kings/ */
+const kings = [
+  { name:"Chandragupta Maurya", img:"assets/kings/chandragupta.jpeg",
+    options:["Chandragupta Maurya","Harsha","Raja Raja Chola","Krishnadevaraya"] },
+  { name:"Ashoka", img:"assets/kings/ashoka.jpeg",
+    options:["Ashoka","Tipu Sultan","Shivaji Maharaj","Raja Raja Chola"] },
+  { name:"Harsha", img:"assets/kings/kingharsha.jpeg",
+    options:["Harsha","Rani Laxmibai","Ranjit Singh","Rajendra Chola"] },
+  { name:"Maharana Pratap", img:"assets/kings/maharanapratap.jpeg",
+    options:["Maharana Pratap","Akbar","Chandragupta","Razia Sultan"] },
+  { name:"Ranjit Singh", img:"assets/kings/ranjitsingh.jpeg",
+    options:["Ranjit Singh","Tipu Sultan","Shivaji Maharaj","Harsha"] },
+  { name:"Raja Raja Chola", img:"assets/kings/rajaraja.jpeg",
+    options:["Raja Raja Chola","Rajendra Chola","Krishnadevaraya","Ashoka"] },
+  { name:"Rajendra Chola", img:"assets/kings/rajendra.jpeg",
+    options:["Rajendra Chola","Raja Raja Chola","Maharana Pratap","Chandragupta Maurya"] },
+  { name:"Krishnadevaraya", img:"assets/kings/krishnadevaraya.jpeg",
+    options:["Krishnadevaraya","Tipu Sultan","Rani Laxmibai","Harsha"] }
+];
+
+/* CHRONOLOGY: arranged oldest -> newest (reference order) */
+const chronoReference = [
+  "Indus Valley Civilization",
+  "Vedic Period",
+  "Maurya Empire",
+  "Gupta Empire",
+  "Chola Empire (Rajaraja/Rajendra)",
+  "Delhi Sultanate",
+  "Vijayanagara Empire",
+  "Mughal Empire",
+  "Sikh Empire (Ranjit Singh)",
+  "Indian Independence (1947)"
+];
+
+/* QUOTES (10) */
+const quotes = [
+  { text:"Give me blood and I will give you freedom!", speaker:"Subhas Chandra Bose", options:["Gandhi","Subhas Chandra Bose","Bhagat Singh","Tilak"] },
+  { text:"You must be the change you wish to see in the world.", speaker:"Mahatma Gandhi", options:["Mahatma Gandhi","Rabindranath Tagore","B.R. Ambedkar","Jawaharlal Nehru"] },
+  { text:"Swaraj is my birthright and I shall have it.", speaker:"Bal Gangadhar Tilak", options:[" Bal GangadharTilak","Gandhi","Nehru","Lal Bahadur Shastri"] },
+  { text:"They cannot take our lives — they can only take our duty.", speaker:"Rani Lakshmibai", options:["Rani Lakshmibai","Ahilyabai Holkar","Annie Besant","Sarojini Naidu"] },
+  { text:"At the stroke of the midnight hour, when the world sleeps, India will awake to life and freedom.", speaker:"Jawaharlal Nehru", options:["Nehru","Gandhi","Sardar Patel","Subhas Chandra Bose"] },
+  { text:"A man is great by deeds, not by birth.", speaker:"Chanakya", options:["Chanakya","Kautilya","Brahmagupta","Kalidasa"] },
+  { text:"If I die in the battle, I will become a martyr.", speaker:"Raja Ram Mohan Roy", options:["Raja Ram Mohan Roy","Rani Lakshmibai","Bhagat Singh","Tipu Sultan"] },
+  { text:"Freedom is my birthright and I shall have it.", speaker:"Veer Savarkar", options:["Veer Savarkar","Tilak","Gandhi","Bose"] },
+  { text:"Even if I have doubts about gunpowder and bombs, I will still choose truth.", speaker:"Gandhi", options:["Gandhi","Tagore","Tilak","Nehru"] },
+  { text:"“Cultivation of mind should be the ultimate aim of human existence.”", speaker:"B. R. Ambedkar", options:["B. R. Ambedkar","Chanakya","Gandhi","Nehru"] }
+];
+
+/* ---------- SESSION SCORE TRACKING ---------- */
+let sessionScore = {
+  era: { right:0, total:0 },
+  king: { right:0, total:0 },
+  chrono: { right:0, total:0 },
+  quote: { right:0, total:0 }
+};
+
+/* ---------- state ---------- */
+let currentEraIndex = -1;
+let currentKingIndex = -1;
+let currentQuoteIndex = -1;
+
+/* ---------- SCREEN CONTROL ---------- */
+function openScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.style.display='none');
+  // show the requested screen
+  const el = document.getElementById(id);
+  if(el) el.style.display = 'block';
+  // hide home wrapper explicitly
+  const home = document.getElementById('homeScreen');
+  if(home) home.style.display = (id === 'homeScreen') ? 'block' : 'none';
+  const score = document.getElementById('scoreCard');
+  if(score && score.style) score.style.display = 'none';
+  document.getElementById('viewScoreBtn').style.display='inline-block';
+  if(id==='eraGame') startEra();
+  if(id==='kingGame') startKing();
+  if(id==='chronoGame') startChrono();
+  if(id==='quoteGame') startQuote();
+}
+
+/* ================= ERA MODE ================= */
+function startEra(){
+  currentEraIndex = -1;
+  const fb = document.getElementById('eraFeedback');
+  if(fb) fb.innerText='';
+  nextEra();
+}
+function nextEra(){
+  currentEraIndex = (currentEraIndex + 1) % eraEvents.length;
+  const data = eraEvents[currentEraIndex];
+  const promptEl = document.getElementById('eraPrompt');
+  if(promptEl) promptEl.innerText = data.event;
+  const opts = shuffleArray([...data.choices]);
+  const container = document.getElementById('eraOptions');
+  if(!container) return;
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const d = document.createElement('div');
+    d.className='option';
+    d.textContent = opt;
+    d.onclick = () => {
+      const correct = opt === data.answer;
+      const fb = document.getElementById('eraFeedback');
+      if(fb) fb.innerText = correct ? 'Correct!' : `Wrong — answer: ${data.answer}`;
+      sessionScore.era.total++;
+      if(correct) sessionScore.era.right++;
+    };
+    container.appendChild(d);
+  });
+}
+
+/* ================= KING MODE ================= */
+function startKing(){
+  
+  currentKingIndex = -1;
+  const fb = document.getElementById('kingFeedback');
+  if(fb) fb.innerText='';
+  nextKing();
+}
+function nextKing(){
+  currentKingIndex = (currentKingIndex + 1) % kings.length;
+  const data = kings[currentKingIndex];
+  // set image (if missing, show placeholder via onerror)
+  const img = document.getElementById('kingImg');
+  if(img) {
+    img.src = data.img;
+    img.onerror = function(){ this.src = ''; this.style.background = 'linear-gradient(180deg,#3b0a0a,#1f0606)'; this.alt = 'Image not found — put file in assets/kings/'; };
+  }
+  const q = document.getElementById('kingQuestion');
+  if(q) q.innerText = "Who is this historical figure?";
+  const opts = shuffleArray([...data.options]);
+  const container = document.getElementById('kingOptions');
+  if(!container) return;
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const d = document.createElement('div');
+    d.className='option';
+    d.textContent = opt;
+    d.onclick = () => {
+      const correct = opt === data.name;
+      const fb = document.getElementById('kingFeedback');
+      if(fb) fb.innerText = correct ? 'Correct!' : `Wrong — it's ${data.name}`;
+      sessionScore.king.total++;
+      if(correct) sessionScore.king.right++;
+    };
+    container.appendChild(d);
+  });
+}
+
+/* ================= CHRONOLOGY MODE ================= */
+let chronoOrder = [];
+let chronoTimerInterval = null;
+let chronoStartTime = null;
+
+function startChrono(){
+  const fb = document.getElementById('chronoFeedback');
+  if(fb) fb.innerText='';
+  shuffleChrono();
+  startChronoTimer();
+}
+function shuffleChrono(){
+  // start with a shuffled copy of the reference
+  chronoOrder = shuffleArray([...chronoReference]);
+  renderChrono();
+}
+function renderChrono(){
+  const list = document.getElementById('chronoList');
+  if(!list) return;
+  list.innerHTML = '';
+
+  // FIX: force chronology layer to be on top so drag works
+  document.getElementById("chronoGame").style.zIndex = "9999";
+  document.getElementById("homeScreen").style.zIndex = "1";
+
+  chronoOrder.forEach((text, idx) => {
+    const el = document.createElement('div');
+    el.className = 'draggable';
+    el.draggable = true;
+    el.dataset.index = idx;
+    el.textContent = text;
+
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', idx);
+      e.currentTarget.style.opacity = '0.5';
+    });
+
+    el.addEventListener('dragend', e => {
+      e.currentTarget.style.opacity = '1';
+    });
+
+    el.addEventListener('dragover', e => e.preventDefault());
+
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      const from = parseInt(e.dataTransfer.getData('text/plain'),10);
+      const to = parseInt(el.dataset.index,10);
+      if(!isNaN(from) && !isNaN(to)){
+        const tmp = chronoOrder[from];
+        chronoOrder[from] = chronoOrder[to];
+        chronoOrder[to] = tmp;
+        renderChrono();
+      }
+    });
+
+    list.appendChild(el);
+  });
+}
+
+
+function checkChrono(){
+  // check order against chronoReference
+  const right = chronoOrder.every((v,i)=> v === chronoReference[i]);
+  const fb = document.getElementById('chronoFeedback');
+  if(fb) fb.innerText = right ? 'Correct order! Great!' : 'Order not correct — try again or Shuffle.';
+  sessionScore.chrono.total++;
+  if(right) sessionScore.chrono.right++;
+  stopChronoTimer();
+}
+
+/* Timer functions for chrono */
+function startChronoTimer(){
+  stopChronoTimer();
+  chronoStartTime = Date.now();
+  const timerEl = document.getElementById('chronoTimer');
+  if(timerEl) timerEl.innerText = 'Time: 00:00';
+  chronoTimerInterval = setInterval(()=> {
+    const s = Math.floor((Date.now() - chronoStartTime)/1000);
+    const mm = Math.floor(s/60).toString().padStart(2,'0');
+    const ss = (s%60).toString().padStart(2,'0');
+    const timer = document.getElementById('chronoTimer');
+    if(timer) timer.innerText = `Time: ${mm}:${ss}`;
+  }, 500);
+}
+function stopChronoTimer(){
+  if(chronoTimerInterval){ clearInterval(chronoTimerInterval); chronoTimerInterval = null; }
+}
+
+/* ================= QUOTE MODE ================= */
+function startQuote(){
+  currentQuoteIndex = -1;
+  const fb = document.getElementById('quoteFeedback');
+  if(fb) fb.innerText='';
+  nextQuote();
+}
+function nextQuote(){
+  currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+  const data = quotes[currentQuoteIndex];
+  const qt = document.getElementById('quoteText');
+  if(qt) qt.innerText = `"${data.text}"`;
+  const opts = shuffleArray([...data.options]);
+  const container = document.getElementById('quoteOptions');
+  if(!container) return;
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const d = document.createElement('div');
+    d.className='option';
+    d.textContent = opt;
+    d.onclick = () => {
+      const correct = opt === data.speaker;
+      const fb = document.getElementById('quoteFeedback');
+      if(fb) fb.innerText = correct ? 'Correct!' : `Wrong — speaker: ${data.speaker}`;
+      sessionScore.quote.total++;
+      if(correct) sessionScore.quote.right++;
+    };
+    container.appendChild(d);
+  });
+}
+
+/* ================= SCORE UI ================= */
+function showScore(){
+  const card = document.getElementById('scoreCard');
+  if(card) card.style.display = 'block';
+  document.getElementById('scoreDetails').innerHTML = `
+    Era: ${sessionScore.era.right} / ${sessionScore.era.total} <br>
+    King: ${sessionScore.king.right} / ${sessionScore.king.total} <br>
+    Chronology: ${sessionScore.chrono.right} / ${sessionScore.chrono.total} <br>
+    Quote: ${sessionScore.quote.right} / ${sessionScore.quote.total}
+  `;
+}
+function hideScore(){ const card=document.getElementById('scoreCard'); if(card) card.style.display='none'; }
+function resetScores(){
+  sessionScore = { era:{right:0,total:0}, king:{right:0,total:0}, chrono:{right:0,total:0}, quote:{right:0,total:0} };
+  alert('Scores reset for this session.');
+  hideScore();
+}
+
+/* simple helper to show score quickly (button) */
+function showScoreQuick(){ showScore(); }
+
+/* ================= UTILITIES ================= */
+function shuffleArray(a){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* Prevent leaving chrono timer running when switching screens */
+window.addEventListener('beforeunload', ()=> stopChronoTimer());
+document.addEventListener('visibilitychange', ()=> { if(document.hidden) stopChronoTimer(); });
+
+/* ========= KEEP ONLY ONE backHome() (the robust one) ========= */
+function backHome(){
+  stopChronoTimer();
+  document.querySelectorAll('.screen').forEach(s => s.style.display='none');
+  const home = document.getElementById('homeScreen');
+  if(home) home.style.display='block';
+  const viewBtn = document.getElementById('viewScoreBtn');
+  if(viewBtn) viewBtn.style.display='none';
+}
+
+/* initialize: show home */
+backHome();
+
+</script>
+</body>
+</html> 
+

@@ -1,0 +1,96 @@
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments (any folder)
+venv/
+venv*/
+.venv/
+.venv*/
+env/
+env*/
+**/venv/
+**/venv*/
+**/.venv/
+**/.venv*/
+**/env/
+**/env*/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# =========================
+# NODE / REACT / VITE
+# =========================
+node_modules/
+**/node_modules/
+dist/
+build/
+.vite/
+
+# =========================
+# ENVIRONMENT VARIABLES
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# DATABASE
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# AI MODELS / LARGE FILES
+# =========================
+*.pt
+*.pth
+*.onnx
+*.h5
+*.safetensors
+*.ckpt
+*.bin
+
+# =========================
+# GENERATED FILES
+# =========================
+*.log
+logs/
+generated/
+uploads/
+temp/
+tmp/
+
+# =========================
+# EDITORS / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated audio and media
+backend/outputs_audio/
+backend/static/outputs/
+
+# macOS metadata
+**/__MACOSX/
+**/.DS_Store
+**/._*
+
+# Logs and temporary files
+*.log
+temp/
+tmp/
